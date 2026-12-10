@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Neon Turbo Racer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-wrapper">
+  <canvas id="gameCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-box">
+      <div class="hud-label">Puntos</div>
+      <div class="hud-value" id="score-val">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Nitro</div>
+      <div id="nitro-container">
+        <div id="nitro-bar"></div>
+      </div>
+    </div>
+    <button id="sound-btn" title="Sonido">🔊</button>
+  </div>
+
+  <!-- Pantalla de Inicio -->
+  <div id="start-screen" class="overlay">
+    <h1>Neon Turbo</h1>
+    <p class="subtitle">Esquiva el tráfico y domina la autopista synthwave</p>
+
+    <div class="car-selector" id="car-selector">
+      <div class="car-option selected" data-color="#00f3ff" data-glow="rgba(0,243,255,0.8)">
+        <div class="car-preview" style="background:#00f3ff; box-shadow:0 0 10px #00f3ff;"></div>
+        <div class="car-name" style="color:#00f3ff;">CYAN</div>
+      </div>
+      <div class="car-option" data-color="#ff007f" data-glow="rgba(255,0,127,0.8)">
+        <div class="car-preview" style="background:#ff007f; box-shadow:0 0 10px #ff007f;"></div>
+        <div class="car-name" style="color:#ff007f;">MAGENTA</div>
+      </div>
+      <div class="car-option" data-color="#00ff88" data-glow="rgba(0,255,136,0.8)">
+        <div class="car-preview" style="background:#00ff88; box-shadow:0 0 10px #00ff88;"></div>
+        <div class="car-name" style="color:#00ff88;">VENOM</div>
+      </div>
+      <div class="car-option" data-color="#ffbe0b" data-glow="rgba(255,190,11,0.8)">
+        <div class="car-preview" style="background:#ffbe0b; box-shadow:0 0 10px #ffbe0b;"></div>
+        <div class="car-name" style="color:#ffbe0b;">SOLAR</div>
+      </div>
+    </div>
+
+    <button class="btn-play" id="start-btn">Iniciar Carrera</button>
+
+    <div class="controls-info">
+      PC: <span>Flechas / WASD</span> para mover &bull; <span>Espacio / Shift</span> Nitro<br>
+      Récord actual: <span id="high-score-start">0</span>
+    </div>
+  </div>
+
+  <!-- Pantalla Game Over -->
+  <div id="gameover-screen" class="overlay hidden">
+    <h1 style="background: linear-gradient(90deg, #ff0044, #ffbe0b); -webkit-background-clip: text;">¡Choque!</h1>
+    <p class="subtitle">Tu vehículo ha sufrido daños críticos</p>
+    <div class="hud-box" style="margin-bottom: 14px; width: 200px;">
+      <div class="hud-label">Puntuación Final</div>
+      <div class="hud-value" id="final-score">0</div>
+    </div>
+    <div class="hud-box" style="margin-bottom: 24px; width: 200px;">
+      <div class="hud-label">Mejor Récord</div>
+      <div class="hud-value" id="final-highscore" style="color:#ffbe0b;">0</div>
+    </div>
+    <button class="btn-play" id="restart-btn">Reintentar</button>
+  </div>
+
+  <!-- Controles Táctiles -->
+  <div id="mobile-controls">
+    <div class="touch-group">
+      <button class="touch-btn" id="btn-left">◀</button>
+      <button class="touch-btn" id="btn-right">▶</button>
+    </div>
+    <div class="touch-group">
+      <button class="touch-btn" id="btn-nitro">NITRO</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
